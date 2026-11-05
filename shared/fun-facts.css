@@ -16,8 +16,9 @@
   border-radius: 10px;
   box-shadow: 0 0 6px #ff00aa;
   color: #ffff66;
-  font-family: "Comic Sans MS", "Comic Sans", "Comic Neue", cursive;
-  font-size: clamp(9px, .78vw, 13px);
+  font-family: Garamond, "EB Garamond", "Adobe Garamond Pro", serif;
+  /* --fs (set by fun-facts.js) shrinks with the fact's length so short facts fill the bubble too */
+  font-size: max(9px, calc(var(--u) * var(--fs, 5.5)));
   line-height: 1.25;
   text-align: center;
   z-index: 0;

@@ -23,7 +23,7 @@ body:not(.admin) .admin-only { display: none !important; }  /* host controls, be
   --t0-text: #00ffff;
   --t1-text: #ff88ff;
   --display: Verdana, Tahoma, Geneva, sans-serif;
-  --fun: "Comic Sans MS", "Comic Sans", "Comic Neue", cursive;  /* Comic Neue is loaded for phones without Comic Sans */
+  --fun: Garamond, "EB Garamond", "Adobe Garamond Pro", serif;  /* EB Garamond is loaded for devices without Garamond */
   --mono: "Courier New", Courier, monospace;
 }
 

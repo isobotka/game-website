@@ -27,7 +27,10 @@
   document.addEventListener('DOMContentLoaded', function () {
     var bubble = document.createElement('p');
     bubble.className = 'fun-fact';
-    bubble.textContent = FACTS[Math.floor(Math.random() * FACTS.length)];
+    var fact = FACTS[Math.floor(Math.random() * FACTS.length)];
+    bubble.textContent = fact;
+    // Text area grows with length x size², so size ~ 1/sqrt(length), in background-tile units (see the CSS)
+    bubble.style.setProperty('--fs', Math.min(10, 52 / Math.sqrt(fact.length)).toFixed(2));
     document.body.appendChild(bubble);
   });
 })();
