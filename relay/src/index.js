@@ -1,6 +1,6 @@
 import { DurableObject } from 'cloudflare:workers';
 
-/* Game relay (Phrase Potato, Neural Neighbours, Spy Spaghetti): passes
+/* Game relay (Phrase Potato, Neural Neighbours, Spy Spaghetti, Moat & Meadow): passes
    messages between a host and its guests.
 
    One Durable Object per room code. The host's browser still runs the rules;

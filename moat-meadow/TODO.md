@@ -1,0 +1,4 @@
+- computer opponents for solo play
+- fields and farmers (optional rule)
+- show other players' tile hover live in online games
+- highlight the whole road or city when hovering a pawn spot

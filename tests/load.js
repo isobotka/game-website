@@ -1,4 +1,4 @@
-/* Loads a game's rules into Node the way the page does: decks.js, then rules.js,
+/* Loads a game's rules into Node the way the page does: decks.js (if any), then rules.js,
    both writing to window.XX. Math.random is seeded so every run plays the same
    games, and a failure can be replayed. */
 'use strict';
@@ -25,6 +25,7 @@ function loadGame(dir, ns) {
   var ctx = vm.createContext({ window: {} });
   ['decks.js', 'rules.js'].forEach(function (file) {
     var full = path.join(ROOT, dir, file);
+    if (file === 'decks.js' && !fs.existsSync(full)) return; // not every game has word lists
     vm.runInContext(fs.readFileSync(full, 'utf8'), ctx, { filename: full });
   });
   var game = ctx.window[ns];

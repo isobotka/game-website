@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Moat &amp; Meadow</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;700&display=swap">
+<link rel="stylesheet" href="../shared/game.css">
+<link rel="stylesheet" href="style.css">
+<script src="../shared/spooky.js"></script>
+<!-- Screens are below; ../shared/game.css and style.css have the look. Code: rules.js (game rules), art.js (drawing tiles),
+     board.js (the board you drag and click), net.js (online, most of it in ../shared/net.js), ui.js (screens), main.js (buttons and keys). -->
+</head>
+<body>
+<nav class="site"><button class="spooky-switch" id="btnSpooky" type="button" role="switch" aria-checked="true">Spooky</button><a href="../">~ IAN'S GAMES HOME ~</a></nav>
+
+<p class="pc-only">Moat &amp; Meadow is made for a computer with a mouse. Open it on a bigger screen to play.</p>
+
+<main id="app">
+
+  <section class="screen" id="s-mode">
+    <div class="inner">
+      <h1>Moat &amp; Meadow</h1>
+      <hr class="bar-rule">
+
+      <ol class="rules">
+        <li>On your turn, lay the tile you drew next to the others so every edge matches: road to road, city to city, meadow to meadow.</li>
+        <li>Then you may stand one of your 7 pawns on a road, city or chapel of that tile, if nobody has a pawn on it yet.</li>
+        <li>When a road, city or chapel is finished, whoever has the most pawns on it scores, and the pawns come home. Most points when the tiles run out wins.</li>
+      </ol>
+
+      <hr class="bar-rule">
+
+      <div class="actions">
+        <button class="btn solid slim" id="btnLocal" type="button">Same Computer</button>
+        <button class="btn solid slim" id="btnHost" type="button">Online: Host</button>
+        <button class="btn solid slim" id="btnJoin" type="button">Online: Join</button>
+        <p class="hint error" id="modeStatus" role="status"></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="screen" id="s-setup" hidden>
+    <div class="inner">
+      <p class="mono">Same computer</p>
+      <h2>Who's Playing?</h2>
+      <fieldset>
+        <legend>Players</legend>
+        <div class="seg four" id="seatCount">
+          <label class="chip"><input class="vh" type="radio" name="seats" value="2"><span>2</span></label>
+          <label class="chip"><input class="vh" type="radio" name="seats" value="3"><span>3</span></label>
+          <label class="chip"><input class="vh" type="radio" name="seats" value="4"><span>4</span></label>
+          <label class="chip"><input class="vh" type="radio" name="seats" value="5"><span>5</span></label>
+        </div>
+      </fieldset>
+      <div class="names" id="seatNames"></div>
+      <div class="spacer"></div>
+      <div class="actions">
+        <button class="btn solid" id="btnStart" type="button">Start game</button>
+        <button class="btn ghost" id="btnSetupBack" type="button">Back</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="screen" id="s-join" hidden>
+    <div class="inner">
+      <p class="mono">Online</p>
+      <h2>Join a Game</h2>
+      <label class="field">
+        <span class="mono">Room code</span>
+        <input class="input code" id="joinCode" type="text" maxlength="4" autocomplete="off" autocapitalize="characters" spellcheck="false" enterkeyhint="go">
+      </label>
+      <p class="hint">Ask the host for the 4-letter code on their screen.</p>
+      <p class="hint error" id="joinStatus" role="status"></p>
+      <div class="spacer"></div>
+      <div class="actions">
+        <button class="btn solid" id="btnJoinGo" type="button">Join</button>
+        <button class="btn ghost" id="btnJoinBack" type="button">Back</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="screen" id="s-lobby" hidden>
+    <div class="inner wide">
+      <div class="lobby-cols">
+        <div class="lobby-col">
+          <p class="mono">Room code</p>
+          <p class="room-code" id="lobbyCode"></p>
+          <button class="btn ghost" id="btnShare" type="button">Copy invite link</button>
+          <label class="field">
+            <span class="mono">Your name</span>
+            <input class="input" id="myName" type="text" maxlength="16" autocomplete="nickname" enterkeyhint="done">
+          </label>
+        </div>
+        <div class="lobby-col">
+          <p class="mono">Players</p>
+          <ol class="seat-list" id="lobbyPlayers"></ol>
+          <p class="hint">The first 5 in the room play; anyone else watches.</p>
+        </div>
+      </div>
+      <div class="spacer"></div>
+      <p class="hint" id="lobbyStatus" role="status"></p>
+      <div class="actions two">
+        <button class="btn solid" id="btnLobbyStart" type="button">Start game</button>
+        <button class="btn ghost" id="btnLeave" type="button">Leave room</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="screen" id="s-game" hidden>
+    <div class="table">
+      <div class="board-wrap">
+        <canvas id="board" aria-label="The board. Drag to move around, scroll to zoom."></canvas>
+        <div class="board-tools">
+          <button type="button" id="btnZoomIn" title="Zoom in (+)">+</button>
+          <button type="button" id="btnZoomOut" title="Zoom out (−)">−</button>
+          <button type="button" id="btnCenter" title="Show all tiles (C)">⌖</button>
+        </div>
+        <p class="keys mono">Drag: move · Wheel: zoom · R / right-click: turn · Enter: place</p>
+      </div>
+
+      <aside class="panel">
+        <p class="turn" id="turnLine"></p>
+
+        <div class="hand" id="handBox">
+          <canvas id="hand" width="200" height="200" aria-label="Your tile"></canvas>
+          <div class="hand-side">
+            <div class="rot">
+              <button class="btn solid" id="btnRotL" type="button" title="Turn left (Q)">⟲</button>
+              <button class="btn solid" id="btnRotR" type="button" title="Turn right (R)">⟳</button>
+            </div>
+            <p class="mono" id="tilesLeft"></p>
+          </div>
+        </div>
+
+        <p class="status" id="status" aria-live="polite"></p>
+
+        <div class="actions" id="turnActions">
+          <button class="btn solid" id="btnPlace" type="button">Place tile</button>
+          <button class="btn solid" id="btnSkip" type="button">No pawn</button>
+          <button class="btn ghost" id="btnUndo" type="button">Take tile back</button>
+          <div id="sitRow" class="actions" hidden></div>
+        </div>
+
+        <div class="over" id="overBox" hidden>
+          <h2 id="overTitle"></h2>
+          <div class="actions">
+            <button class="btn onteam" id="btnAgain" type="button">Play again</button>
+            <button class="btn ghost" id="btnBack" type="button"></button>
+          </div>
+          <p class="hint" id="overHint"></p>
+        </div>
+
+        <ol class="seat-list scores" id="scores"></ol>
+
+        <div class="log-box">
+          <p class="mono">Scoring</p>
+          <ol class="log" id="log"></ol>
+        </div>
+
+        <button class="btn ghost small" id="btnEnd" type="button">End game</button>
+      </aside>
+    </div>
+  </section>
+
+</main>
+
+<!-- Bump this when you publish a change. -->
+<p class="version" aria-label="Version 0.1">v0.1</p>
+
+<script src="rules.js"></script>
+<script src="art.js"></script>
+<script src="board.js"></script>
+<script src="../shared/net.js"></script>
+<script src="net.js"></script>
+<script src="ui.js"></script>
+<script src="main.js"></script>
+</body>
+</html>

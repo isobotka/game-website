@@ -1,0 +1,111 @@
+/* Moat & Meadow styles. The shared look is in ../shared/game.css; this is what
+   only Moat & Meadow uses: a 16:9 frame for a computer screen, the board and
+   the side panel. */
+
+/* Everything sits in one 16:9 frame, as big as the window allows. */
+:root { --nav: 34px; }
+#app {
+  flex: none;
+  width: min(100vw - 16px, (100vh - var(--nav) - 22px) * 16 / 9);
+  aspect-ratio: 16 / 9;
+  margin: 0 auto;
+  container-type: size;
+}
+.screen { height: 100%; min-height: 0; padding: 8px 0 0; }
+.screen > .inner { overflow: auto; flex: none; max-height: 100%; margin: auto; }
+.inner.wide { max-width: 52rem; }
+
+/* Made for a computer: on a small screen, say so instead. */
+.pc-only { display: none; }
+@media (max-width: 899px) {
+  #app { display: none; }
+  .pc-only {
+    display: block; margin: 40px auto; max-width: 26rem; padding: 20px;
+    background: var(--surface); border: 4px ridge var(--line);
+    font-family: var(--fun); font-size: 1.4rem; color: var(--hi); text-align: center;
+  }
+}
+
+/* Setup and lobby */
+.seg.four { grid-template-columns: repeat(4, 1fr); }
+.names { display: grid; gap: 8px; }
+.name-row { display: flex; align-items: center; gap: 10px; }
+.name-row .input { min-height: 46px; font-size: 1.05rem; }
+.swatch {
+  flex: none; display: inline-block; width: 1em; height: 1em;
+  border: 2px solid var(--bg); outline: 1px solid var(--line); vertical-align: -0.12em;
+}
+.name-row .swatch { width: 28px; height: 28px; }
+.lobby-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+.lobby-col { display: grid; gap: 14px; align-content: start; }
+.actions.two { grid-template-columns: 1fr 1fr; }
+.seat-list { margin: 0; padding: 0; list-style: none; display: grid; gap: 6px; }
+.seat-list li { display: flex; align-items: center; gap: 10px; font-weight: 700; }
+.seat-list li.watching { opacity: .7; font-weight: 400; padding-left: calc(1em + 14px); }
+.you::after { content: ' (you)'; font-weight: 400; opacity: .8; }
+
+/* The game: board on the left, panel on the right. Sizes follow the frame (cqh). */
+#s-game { padding: 8px 0 0; }
+.table {
+  flex: 1; min-height: 0;
+  display: grid; grid-template-columns: 1fr minmax(15rem, 25%); gap: 8px;
+}
+.board-wrap { position: relative; min-width: 0; min-height: 0; border: 4px ridge var(--line); background: #0a0a36; }
+#board { position: absolute; inset: 0; width: 100%; height: 100%; display: block; cursor: grab; }
+.board-tools { position: absolute; top: 8px; right: 8px; display: flex; flex-direction: column; gap: 6px; }
+.board-tools button {
+  width: 36px; height: 36px; padding: 0;
+  border: 3px outset var(--line); background: var(--btn); color: var(--hi);
+  font: 700 1.2rem var(--display); cursor: pointer;
+}
+.board-tools button:active { border-style: inset; }
+.keys {
+  position: absolute; left: 8px; bottom: 6px; margin: 0; pointer-events: none;
+  color: var(--muted); font-size: .68rem; text-shadow: 1px 1px 0 #000;
+}
+
+.panel {
+  min-height: 0; overflow-y: auto;
+  background: var(--surface); border: 4px ridge var(--line);
+  padding: 12px; display: flex; flex-direction: column; gap: 12px;
+  font-size: clamp(13px, 2.1cqh, 17px);
+}
+.panel .btn { min-height: 2.8em; font-size: 1em; padding: 6px 10px; }
+.panel .btn.small { min-height: 2.2em; font-size: .85em; font-weight: 600; }
+.panel .actions { gap: 8px; }
+.turn {
+  display: flex; align-items: center; gap: 10px; margin: 0;
+  font-family: var(--fun); font-weight: 700; font-size: 1.7em; line-height: 1.1;
+  color: var(--hi); text-shadow: 2px 2px 0 var(--pink);
+}
+.turn .swatch { width: .8em; height: .8em; }
+
+.hand { display: grid; grid-template-columns: 44% 1fr; gap: 10px; align-items: center; }
+#hand { width: 100%; aspect-ratio: 1; border: 3px ridge var(--line); background: #0a0a36; }
+.hand-side { display: grid; gap: 8px; }
+.rot { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.panel .rot .btn { font-size: 1.4em; min-height: 2em; padding: 0; }
+.status { font-size: .95em; font-weight: 600; min-height: 2.6em; margin: 0; text-wrap: balance; }
+
+.scores li { padding: 4px 6px; border: 2px solid transparent; }
+.scores li.now { border-color: var(--hi); background: rgba(255,255,102,.08); }
+.scores li.won { border-color: var(--hi); background: rgba(255,0,170,.25); }
+.scores li.gone { opacity: .55; }
+.scores .name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.scores .pts { font-family: var(--fun); font-size: 1.5em; color: var(--hi); min-width: 1.6em; text-align: right; font-variant-numeric: tabular-nums; }
+.pawns { display: flex; gap: 2px; }
+.pawns i { width: 6px; height: 10px; border-radius: 3px 3px 1px 1px; background: rgba(136,136,255,.25); }
+
+.log-box { flex: 1; min-height: 4em; display: flex; flex-direction: column; gap: 6px; }
+.log-box .mono { color: var(--muted); margin: 0; }
+.log { margin: 0; padding: 0; list-style: none; display: grid; gap: 3px; font-size: .85em; overflow-y: auto; align-content: start; }
+.log li { display: flex; align-items: center; gap: 4px; }
+.log li span:last-child { margin-left: 4px; }
+.log li.empty { color: var(--muted); }
+
+.over { display: grid; gap: 10px; }
+.over h2 { font-size: 2em; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+}

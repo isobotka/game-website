@@ -3,7 +3,7 @@
 A Cloudflare Worker that passes online-game messages between a host and its
 guests. One Durable Object per room code; the host's browser still runs the rules.
 
-Used by Phrase Potato, Neural Neighbours and Spy Spaghetti. The client is `shared/net.js`, used
+Used by Phrase Potato, Neural Neighbours, Spy Spaghetti and Moat & Meadow. The client is `shared/net.js`, used
 by every game; room codes are shared, so a code only ever belongs
 to one game at a time.
 
