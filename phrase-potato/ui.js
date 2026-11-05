@@ -77,7 +77,7 @@
     $('modeHint').textContent = settings.mode === 'solo'
       ? 'The potato goes round everyone. Holding it at the buzzer gets you a strike. Fewest strikes wins.'
       : 'The potato goes back and forth between Teal and Magenta.';
-    $('targetLegend').textContent = solo ? 'Game ends at' : 'Play to';
+    $('targetLegend').textContent = solo ? 'Game Ends At' : 'Play To';
     R.TARGETS.forEach(function (n) {
       $('tgt-' + n).nextElementSibling.textContent = n + (solo ? ' strikes' : ' points');
     });
@@ -434,7 +434,7 @@
   }
 
   function renderResult(v) {
-    $('resTitle').textContent = 'Time is up';
+    $('resTitle').textContent = 'Time Is Up';
     if (v.solo) {
       $('resDetail').textContent = v.loserName
         ? v.loserName + ' was holding the potato and gets a strike.'
@@ -460,14 +460,14 @@
       tint('s-win', 0);
       var best = v.standings.length ? v.standings[0].strikes : 0;
       var winners = v.standings.filter(function (p) { return p.strikes === best; }).map(function (p) { return p.name; });
-      $('winTitle').textContent = listNames(winners) + (winners.length === 1 ? ' wins' : ' win');
+      $('winTitle').textContent = listNames(winners) + (winners.length === 1 ? ' Wins' : ' Win');
       $('winScore').textContent = 'Out at ' + v.settings.target + '. Strikes: ' +
         v.standings.map(function (p) { return p.name + ' ' + p.strikes; }).join(', ') + '.';
       return;
     }
     var w = v.scores[0] > v.scores[1] ? 0 : 1;
     tint('s-win', w);
-    $('winTitle').textContent = teamName(w) + ' team wins';
+    $('winTitle').textContent = teamName(w) + ' Team Wins';
     $('winScore').textContent = 'First to ' + v.settings.target + '. Final score ' + teamName(0) + ' ' + v.scores[0] + ', ' + teamName(1) + ' ' + v.scores[1] + '.';
   }
 
@@ -485,7 +485,7 @@
       all.style.gridColumn = '1 / -1';
       var title = document.createElement('span');
       title.className = 'name';
-      title.textContent = 'Players · no teams';
+      title.textContent = 'Players · No Teams';
       var ul = document.createElement('ul');
       v.players.forEach(function (p) {
         var li = document.createElement('li');

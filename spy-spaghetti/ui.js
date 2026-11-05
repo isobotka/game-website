@@ -185,7 +185,7 @@
   function renderWin(v) {
     var w = v.winner;
     tint('s-win', w);
-    $('winTitle').textContent = teamName(w) + ' team wins';
+    $('winTitle').textContent = teamName(w) + ' Team Wins';
     $('winScore').textContent = v.reason === 'assassin'
       ? teamName(1 - w) + ' picked the assassin.'
       : teamName(w) + ' found all their agents.';

@@ -397,13 +397,13 @@
       tint('s-win', 0);
       var best = v.standings.length ? v.standings[0].points : 0;
       var winners = v.standings.filter(function (p) { return p.points === best; }).map(function (p) { return p.name; });
-      $('winTitle').textContent = listNames(winners) + (winners.length === 1 ? ' wins' : ' win');
+      $('winTitle').textContent = listNames(winners) + (winners.length === 1 ? ' Wins' : ' Win');
       $('winScore').textContent = 'Points: ' + v.standings.map(function (p) { return p.name + ' ' + p.points; }).join(', ') + '.';
       return;
     }
     var w = v.scores[0] > v.scores[1] ? 0 : 1;
     tint('s-win', w);
-    $('winTitle').textContent = teamName(w) + ' team wins';
+    $('winTitle').textContent = teamName(w) + ' Team Wins';
     $('winScore').textContent = 'First to ' + v.settings.target + '. Final score ' + teamName(0) + ' ' + v.scores[0] + ', ' + teamName(1) + ' ' + v.scores[1] + '.';
   }
 
@@ -415,7 +415,7 @@
 
     var board = $('lobbyTeams');
     board.textContent = '';
-    var groups = v.solo ? [{ title: 'Players · no teams', cls: 't0', members: v.players }]
+    var groups = v.solo ? [{ title: 'Players · No Teams', cls: 't0', members: v.players }]
       : TEAMS.map(function (team, t) {
         return { title: team.name, cls: team.cls, members: v.players.filter(function (p) { return p.team === t; }) };
       });
