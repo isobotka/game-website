@@ -34,8 +34,22 @@
   /* ---------- the board ---------- */
   board.init($('board'), {
     change: ui.refresh,
-    pawn: function (spot) { send({ type: 'PAWN', spot: spot }); }
+    pawn: function (spot) { send({ type: 'PAWN', spot: spot }); },
+    hover: sendHover
   });
+
+  // Online, the others see where my tile hovers. At most ~8 updates a second, the last one always sent.
+  var hoverTimer = null, hoverLast = 0, hoverNext = null;
+  function sendHover(h) {
+    if (mode === 'local') return;
+    hoverNext = h;
+    if (hoverTimer) return;
+    hoverTimer = setTimeout(function () {
+      hoverTimer = null;
+      hoverLast = Date.now();
+      send(hoverNext ? { type: 'HOVER', x: hoverNext.x, y: hoverNext.y, r: hoverNext.r } : { type: 'HOVER', x: null });
+    }, Math.max(0, 120 - (Date.now() - hoverLast)));
+  }
 
   function place() {
     var v = ui.view(), p = board.pending();

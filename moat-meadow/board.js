@@ -23,6 +23,8 @@
   var turnKey = null;         // changes when a new turn starts
   var onChange = function () {};
   var onPawn = function () {};
+  var onHover = function () {};
+  var sentGhost = '';         // the ghost last reported to onHover
   var cache = {}, cachePx = 0; // painted tiles at the current size
   var queued = false;
 
@@ -149,6 +151,11 @@
       }
     }
 
+    if (view.hover && !placing() && view.phase === 'place' && view.tile !== null) {
+      drawTileAt(view.tile, view.hover.r, view.hover.x, view.hover.y, 0.6);
+      outline(view.hover.x, view.hover.y, seatColor(view.turn), Math.max(3, S() * 0.04), [8, 5]);
+    }
+
     if (pawning()) {
       var xy2 = lastXY();
       var cell2 = view.board[view.last];
@@ -169,7 +176,17 @@
     }
   }
 
+  // Tell the others where I'm trying the tile once I've clicked a spot (not on plain mouse-over).
+  function reportGhost() {
+    var h = placing() && pending ? pending : null;
+    var k = h ? h.x + ',' + h.y + ',' + h.r : '';
+    if (k === sentGhost) return;
+    sentGhost = k;
+    onHover(h);
+  }
+
   function redraw() {
+    reportGhost();
     if (queued) return;
     queued = true;
     requestAnimationFrame(draw);
@@ -319,6 +336,7 @@
     g = cv.getContext('2d');
     onChange = handlers.change || onChange;
     onPawn = handlers.pawn || onPawn;
+    onHover = handlers.hover || onHover;
     bind();
   }
 
@@ -328,6 +346,7 @@
     var tk = v.order.length + ':' + v.tile + ':' + v.turn + ':' + v.phase;
     if (tk !== turnKey) {
       turnKey = tk;
+      sentGhost = '';
       legal = {};
       if (placing()) R.spots(v.board, v.tile).forEach(function (sp) { legal[R.key(sp.x, sp.y)] = sp.rs; });
       // pending stays through placing, so taking the tile back puts it where it was.
@@ -345,6 +364,7 @@
     turnKey = null;
     legal = {};
     pref = 0;
+    sentGhost = '';
     redraw();
   }
 

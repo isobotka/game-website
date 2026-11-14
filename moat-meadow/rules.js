@@ -319,6 +319,7 @@
       order: [],                  // board keys in the order they were laid
       deck: [],                   // the bag, secret
       tile: null,                 // the tile being placed
+      hover: null,                // { turn, x, y, r }: where the mover is trying it, shown to the others
       last: null,                 // the board key of the newest tile
       discards: 0,                // tiles thrown away because they fit nowhere
       log: []                     // [{ seats, pts, kind, end }]
@@ -359,6 +360,7 @@
       case 'LEAVE': {
         if (!me) return state;
         s.players = s.players.filter(function (p) { return p.id !== a.from; });
+        s.hover = null;
         var seat = seatOf(s, a.from);
         if (seat === null) return s;
         s.seats[seat].id = null;
@@ -405,10 +407,24 @@
         return s;
       }
 
+      // Where the mover is trying the tile, or null. Only shown to the other players.
+      case 'HOVER': {
+        if (!s.online || s.phase !== 'place' || !canAct(s, a.from) || s.tile === null) return state;
+        var h = null;
+        if (a.x !== null && a.x !== undefined) {
+          if (!isInt(a.x) || !isInt(a.y) || [0, 1, 2, 3].indexOf(a.r) < 0 || !fits(s.board, s.tile, a.x, a.y, a.r)) return state;
+          h = { turn: s.turn, x: a.x, y: a.y, r: a.r };
+        }
+        if (JSON.stringify(h) === JSON.stringify(s.hover || null)) return state;
+        s.hover = h;
+        return s;
+      }
+
       case 'PLACE':
         if (s.phase !== 'place' || !canAct(s, a.from) || s.tile === null) return state;
         if (!isInt(a.x) || !isInt(a.y) || [0, 1, 2, 3].indexOf(a.r) < 0) return state;
         if (!fits(s.board, s.tile, a.x, a.y, a.r)) return state;
+        s.hover = null;
         s.last = key(a.x, a.y);
         s.board[s.last] = { t: s.tile, r: a.r, p: null };
         s.order.push(s.last);
@@ -475,6 +491,7 @@
       order: s.order,
       last: s.last,
       tile: s.tile,
+      hover: s.hover && s.phase === 'place' && s.hover.turn === s.turn && !act ? { x: s.hover.x, y: s.hover.y, r: s.hover.r } : null,
       tilesLeft: s.deck.length,
       discards: s.discards,
       myTurn: act,

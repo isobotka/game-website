@@ -39,6 +39,7 @@ c.contract('Moat & Meadow', MM, {
         return { type: 'PLACE', x: one.x, y: one.y, r: pick(one.rs), from: mover };
       }],
       [8, function () { return { type: 'PAWN', spot: pick([null, null, 0, 1, 2, 3, R.CHAPEL, 7, '0']), from: mover }; }],
+      [2, function () { return { type: 'HOVER', x: pick([0, 1, -1, null, 1.5]), y: pick([0, 1, -1]), r: pick([0, 1, 2, 3, 7]), from: mover }; }],
       [0.5, function () { return { type: 'UNDO', from: mover }; }],
       [0.5, function () { return { type: 'TAKE_SEAT', seat: pick([0, 1, 2, 3, 4, 9, '1']) }; }],
       [0.05, function () { return { type: 'END' }; }],
@@ -77,6 +78,21 @@ function turn(s, x, y, r, spot) {
 function scores(s) { return plain(s.seats.map(function (seat) { return seat.score; })); }
 
 test.describe('Moat & Meadow', function () {
+  test.it('online, only the other players see where the mover hovers the tile', function () {
+    var s = setup([[0, 0, 'cap-straight', 0]], 'straight');
+    s.online = true;
+    s.seats[0].id = 'a'; s.seats[1].id = 'b';
+    s.players = [{ id: 'a', name: 'A' }, { id: 'b', name: 'B' }];
+    var spot = R.spots(s.board, s.tile)[0];
+    var h = R.reduce(s, { type: 'HOVER', from: 'a', x: spot.x, y: spot.y, r: spot.rs[0] });
+    assert.notEqual(h, s);
+    assert.deepEqual(plain(R.viewFor(h, 'b').hover), { x: spot.x, y: spot.y, r: spot.rs[0] });
+    assert.equal(R.viewFor(h, 'a').hover, null);
+    assert.equal(R.reduce(h, { type: 'HOVER', from: 'b', x: spot.x, y: spot.y, r: spot.rs[0] }), h, 'not their turn');
+    assert.equal(R.reduce(h, { type: 'HOVER', from: 'a', x: 40, y: 40, r: 0 }), h, 'does not fit');
+    var placed = R.reduce(h, { type: 'PLACE', from: 'a', x: spot.x, y: spot.y, r: spot.rs[0] });
+    assert.equal(R.viewFor(placed, 'b').hover, null);
+  });
   test.it('the bag has 71 tiles plus the start tile', function () {
     var n = R.TILES.reduce(function (sum, t) { return sum + t.n; }, 0);
     assert.equal(n, 71);
