@@ -414,6 +414,8 @@
         s.order.push(s.last);
         s.tile = null;
         s.phase = 'pawn';
+        // Nothing to decide: go straight to the next turn.
+        if (s.seats[s.turn].pawns < 1 || !pawnSpots(s.board, a.x, a.y).length) finishTurn(s);
         return s;
 
       // Pick the tile back up, before deciding on a pawn.

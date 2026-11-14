@@ -69,6 +69,7 @@ function setup(cells, tile, deck) {
 function turn(s, x, y, r, spot) {
   var next = R.reduce(s, { type: 'PLACE', from: HOST, x: x, y: y, r: r });
   assert.notEqual(next, s, 'PLACE at ' + x + ',' + y + ' turned ' + r + ' was refused');
+  if (next.phase !== 'pawn') return next; // nowhere to stand a pawn: the turn already moved on
   var after = R.reduce(next, { type: 'PAWN', from: HOST, spot: spot === undefined ? null : spot });
   assert.notEqual(after, next, 'PAWN ' + spot + ' was refused');
   return after;
@@ -148,10 +149,9 @@ test.describe('Moat & Meadow', function () {
   test.it('a pawn may not join a road or city someone already holds', function () {
     var s = setup([[0, 0, 'cap-straight', 0, { seat: 1, s: 1 }]], 'straight');
     s = R.reduce(s, { type: 'PLACE', from: HOST, x: 1, y: 0, r: 1 });
-    assert.equal(s.phase, 'pawn');
-    assert.equal(R.reduce(s, { type: 'PAWN', from: HOST, spot: 0 }), s);
-    var v = R.viewFor(s, HOST);
-    assert.deepEqual(plain(v.pawnSpots), []);
+    // Nowhere free for a pawn: straight on to the next turn.
+    assert.equal(s.phase, 'place');
+    assert.equal(s.turn, 1);
   });
 
   test.it('a surrounded chapel pays 9', function () {
