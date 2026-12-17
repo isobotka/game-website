@@ -17,7 +17,11 @@
      net.js (online, most of it in ../shared/net.js), ui.js (drawing screens and the dial), main.js (buttons and dragging). -->
 </head>
 <body>
-<nav class="site"><span class="theme-picker" role="radiogroup" aria-label="Background"><label data-icon="🎃"><input type="radio" name="site-theme" value="spooky">Spooky</label><label data-icon="🎄"><input type="radio" name="site-theme" value="christmas">Christmas</label><label data-icon="🚫"><input type="radio" name="site-theme" value="off">None</label></span><a href="../">~ IAN'S GAMES HOME ~</a><button class="admin-switch" id="btnAdmin" type="button" role="switch" aria-checked="false" hidden>Admin</button></nav>
+<nav class="site"><span class="theme-picker" role="radiogroup" aria-label="Background">
+  <label data-icon="🚫"><input type="radio" name="site-theme" value="off">None</label>
+  <label data-icon="🎃"><input type="radio" name="site-theme" value="spooky">Spooky</label>
+  <label data-icon="🎄"><input type="radio" name="site-theme" value="christmas">Christmas</label>
+</span><a href="../">~ IAN'S GAMES HOME ~</a><button class="admin-switch" id="btnAdmin" type="button" role="switch" aria-checked="false" hidden>Admin</button></nav>
 <main id="app">
 
   <section class="screen" id="s-mode">

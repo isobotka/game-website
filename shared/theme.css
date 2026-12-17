@@ -4,7 +4,7 @@
 .theme-spooky body { background-image: url("../img/spooky-threads.svg"), url("../img/spooky.svg"); }
 .theme-christmas body { background-image: url("../img/spooky-threads.svg"), url("../img/christmas.svg"); }
 
-/* Picker: a row of little radio buttons (Spooky / Christmas / None) */
+/* Picker: a row of little radio buttons (None / Spooky / Christmas) */
 .theme-picker { display: flex; gap: 10px; }
 .theme-picker label {
   display: flex; align-items: center; gap: 4px; padding: 4px 0; cursor: pointer;
