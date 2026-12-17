@@ -1,7 +1,7 @@
 // The seasonal background behind the pages: Spooky (../img/spooky.svg) or Christmas (../img/christmas.svg), or none.
-// Sets theme-spooky / theme-christmas / theme-off on <html> (the CSS is in game.css and ../style.css).
+// Sets theme-spooky / theme-christmas / theme-off on <html> (the CSS is in theme.css).
 // Loaded in <head> so the wrong theme never flashes on. The choice is remembered for every page; with no choice
-// yet, December is Christmas and other months Spooky. The switches are in the games' banner; turning one on turns
+// yet, December is Christmas and other months Spooky. The switches are on the homepage and in the games' banner; turning one on turns
 // the other off. Fires 'themechange' on document when the theme changes (fun-facts.js listens).
 (function () {
   var KEY = 'theme';

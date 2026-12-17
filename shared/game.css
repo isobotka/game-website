@@ -39,11 +39,6 @@ body {
   -webkit-tap-highlight-color: transparent;
 }
 body { display: flex; flex-direction: column; }
-/* Seasonal tiles like the homepage's (6 columns per tile, so 60vw gives 10 across), with the threads over the first tile only.
-   The theme switches pick one (theme.js). */
-.theme-spooky body, .theme-christmas body { background-size: 60vw auto; background-repeat: no-repeat, repeat; }
-.theme-spooky body { background-image: url("../img/spooky-threads.svg"), url("../img/spooky.svg"); }
-.theme-christmas body { background-image: url("../img/spooky-threads.svg"), url("../img/christmas.svg"); }
 #app { flex: 1 0 auto; display: flex; flex-direction: column; }
 
 /* Banner back to the games list, in the homepage's old-school look. */
@@ -57,23 +52,10 @@ body { display: flex; flex-direction: column; }
 }
 .site a:hover { text-decoration: underline; }
 .site { position: relative; }
-/* Little switches in the banner: the themes (background) on the left, the host's Admin on the right */
+/* Little switches in the banner (their look is in theme.css): the themes on the left, the host's Admin on the right */
 .admin-switch, .theme-switches { position: absolute; top: 50%; transform: translateY(-50%); }
-.theme-switches { left: max(10px, env(safe-area-inset-left, 0px)); display: flex; gap: 12px; }
-.admin-switch, .theme-switch {
-  display: flex; align-items: center; gap: 6px; padding: 4px 0; background: none; border: 0; cursor: pointer;
-  font-family: var(--mono); font-size: .7rem; letter-spacing: .04em; color: #c8c8ff;
-}
+.theme-switches { left: max(10px, env(safe-area-inset-left, 0px)); }
 .admin-switch { right: max(10px, env(safe-area-inset-right, 0px)); }
-.admin-switch::after, .theme-switch::after {
-  content: ''; width: 26px; height: 14px; border-radius: 7px; border: 1.5px solid #8888ff; box-sizing: border-box;
-  background: radial-gradient(circle at 6px 50%, #8888ff 3.5px, transparent 4px);
-}
-.admin-switch[aria-checked="true"], .theme-switch[aria-checked="true"] { color: #ffff66; }
-.admin-switch[aria-checked="true"]::after, .theme-switch[aria-checked="true"]::after {
-  border-color: #ffff66; background: #ff00aa radial-gradient(circle at 17px 50%, #ffff66 3.5px, transparent 4px);
-}
-.admin-switch:focus-visible, .theme-switch:focus-visible { outline: 2px solid #ffff66; outline-offset: 2px; }
 /* On phones the theme switches would hit the title, so they become icons, dimmed when off (the text stays as the name) */
 @media (max-width: 640px) {
   .theme-switches { gap: 6px; }
