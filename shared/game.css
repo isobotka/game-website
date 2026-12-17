@@ -52,19 +52,31 @@ body { display: flex; flex-direction: column; }
 }
 .site a:hover { text-decoration: underline; }
 .site { position: relative; }
-/* Little switches in the banner (their look is in theme.css): the themes on the left, the host's Admin on the right */
-.admin-switch, .theme-switches { position: absolute; top: 50%; transform: translateY(-50%); }
-.theme-switches { left: max(10px, env(safe-area-inset-left, 0px)); }
-.admin-switch { right: max(10px, env(safe-area-inset-right, 0px)); }
-/* On phones the theme switches would hit the title, so they become icons, dimmed when off (the text stays as the name) */
+/* In the banner: the theme picker on the left (its look is in theme.css), the host's Admin switch on the right */
+.admin-switch, .theme-picker { position: absolute; top: 50%; transform: translateY(-50%); }
+.theme-picker { left: max(10px, env(safe-area-inset-left, 0px)); }
+.admin-switch {
+  right: max(10px, env(safe-area-inset-right, 0px));
+  display: flex; align-items: center; gap: 6px; padding: 4px 0; background: none; border: 0; cursor: pointer;
+  font-family: var(--mono); font-size: .7rem; letter-spacing: .04em; color: #c8c8ff;
+}
+.admin-switch::after {
+  content: ''; width: 26px; height: 14px; border-radius: 7px; border: 1.5px solid #8888ff; box-sizing: border-box;
+  background: radial-gradient(circle at 6px 50%, #8888ff 3.5px, transparent 4px);
+}
+.admin-switch[aria-checked="true"] { color: #ffff66; }
+.admin-switch[aria-checked="true"]::after {
+  border-color: #ffff66; background: #ff00aa radial-gradient(circle at 17px 50%, #ffff66 3.5px, transparent 4px);
+}
+.admin-switch:focus-visible { outline: 2px solid #ffff66; outline-offset: 2px; }
+/* On phones the picker would hit the title, so the options become icons (data-icon), dimmed unless picked; the text stays as the name */
 @media (max-width: 640px) {
-  .theme-switches { gap: 6px; }
-  .theme-switch { font-size: 0; }
-  .theme-switch::after { display: none; }
-  .theme-switch::before { font-size: 16px; filter: grayscale(1); opacity: .45; }
-  .theme-switch[aria-checked="true"]::before { filter: none; opacity: 1; }
-  #btnSpooky::before { content: '🎃'; }
-  #btnChristmas::before { content: '🎄'; }
+  .site .theme-picker { gap: 6px; }
+  .site .theme-picker label { font-size: 0; gap: 0; }
+  .site .theme-picker input { position: absolute; opacity: 0; }
+  .site .theme-picker label::after { content: attr(data-icon); content: attr(data-icon) / ""; font-size: 16px; filter: grayscale(1); opacity: .45; }
+  .site .theme-picker label:has(:checked)::after { filter: none; opacity: 1; }
+  .site .theme-picker label:has(:focus-visible) { outline: 2px solid #ffff66; outline-offset: 1px; }
 }
 .screen { flex: 1; display: flex; flex-direction: column; padding: 10px 10px max(22px, env(safe-area-inset-bottom, 0px)); }  /* the bottom gap holds the version */
 .inner {

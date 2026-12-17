@@ -1,21 +1,19 @@
-/* The seasonal backgrounds and the little on/off switches, shared by the homepage and the games (theme.js picks the theme).
+/* The seasonal backgrounds and the theme picker, shared by the homepage and the games (theme.js picks the theme).
    Tiles hold 6 columns, so 60vw gives 10 across. The threads go over the first tile only, so just two spiders (or baubles) hang. */
 .theme-spooky body, .theme-christmas body { background-size: 60vw auto; background-repeat: no-repeat, repeat; }
 .theme-spooky body { background-image: url("../img/spooky-threads.svg"), url("../img/spooky.svg"); }
 .theme-christmas body { background-image: url("../img/spooky-threads.svg"), url("../img/christmas.svg"); }
 
-/* Switches: the theme ones and the games' Admin one */
-.theme-switches { display: flex; gap: 12px; }
-.admin-switch, .theme-switch {
-  display: flex; align-items: center; gap: 6px; padding: 4px 0; background: none; border: 0; cursor: pointer;
+/* Picker: a row of little radio buttons (Spooky / Christmas / None) */
+.theme-picker { display: flex; gap: 10px; }
+.theme-picker label {
+  display: flex; align-items: center; gap: 4px; padding: 4px 0; cursor: pointer;
   font-family: "Courier New", Courier, monospace; font-size: 11px; letter-spacing: .04em; color: #c8c8ff;
 }
-.admin-switch::after, .theme-switch::after {
-  content: ''; width: 26px; height: 14px; border-radius: 7px; border: 1.5px solid #8888ff; box-sizing: border-box;
-  background: radial-gradient(circle at 6px 50%, #8888ff 3.5px, transparent 4px);
+.theme-picker input {
+  appearance: none; margin: 0; width: 12px; height: 12px; border-radius: 50%; cursor: pointer;
+  border: 1.5px solid #8888ff; box-sizing: border-box;
 }
-.admin-switch[aria-checked="true"], .theme-switch[aria-checked="true"] { color: #ffff66; }
-.admin-switch[aria-checked="true"]::after, .theme-switch[aria-checked="true"]::after {
-  border-color: #ffff66; background: #ff00aa radial-gradient(circle at 17px 50%, #ffff66 3.5px, transparent 4px);
-}
-.admin-switch:focus-visible, .theme-switch:focus-visible { outline: 2px solid #ffff66; outline-offset: 2px; }
+.theme-picker input:checked { border-color: #ffff66; background: radial-gradient(circle, #ff00aa 2.5px, transparent 3px); }
+.theme-picker label:has(:checked) { color: #ffff66; }
+.theme-picker input:focus-visible { outline: 2px solid #ffff66; outline-offset: 2px; }

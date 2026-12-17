@@ -17,8 +17,8 @@ body {
   border: 4px ridge #8888ff;
 }
 
-/* The theme switches (look in shared/theme.css), in their own row at the top right of the page */
-#page .theme-switches { justify-content: flex-end; }
+/* The theme picker (look in shared/theme.css), in its own row at the top right of the page */
+#page .theme-picker { justify-content: flex-end; }
 
 h1 {
   margin: 8px 0 0;
