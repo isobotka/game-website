@@ -1,0 +1,132 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 400">
+  <!-- Christmas version of spooky.svg, with the same layout: the cats (now in Santa hats) stay, and the pumpkins,
+       bats, skulls and spiders become gifts, snowflakes, snowmen and baubles. The baubles hang from the same
+       threads (spooky-threads.svg), so each bauble's cap top is where the spider's head top was (50,37). -->
+  <defs>
+    <filter id="cat-glow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="0" stdDeviation="2" flood-color="#ff00aa"/>
+    </filter>
+    <filter id="gold-glow" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="0" stdDeviation="4" flood-color="#ffcc33"/>
+    </filter>
+    <filter id="snow-glow" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="0" stdDeviation="3" flood-color="#aaaaff"/>
+    </filter>
+    <filter id="ice-glow" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="0" stdDeviation="2.5" flood-color="#00ffff"/>
+    </filter>
+    <g id="gift" filter="url(#gold-glow)">
+      <rect x="20" y="44" width="60" height="48" rx="3" fill="#cc1133"/>
+      <rect x="15" y="32" width="70" height="15" rx="3" fill="#e0193f"/>
+      <rect x="45" y="32" width="10" height="60" fill="#ffcc33"/>
+      <path d="M50 32 C36 14 22 20 30 30 C34 34 44 33 50 32 Z M50 32 C64 14 78 20 70 30 C66 34 56 33 50 32 Z"
+            fill="#ffcc33" stroke="#cc9900" stroke-width="1.5"/>
+      <circle cx="50" cy="31" r="4" fill="#cc9900"/>
+    </g>
+    <g id="cat" filter="url(#cat-glow)">
+      <path d="M74 108 C100 104 98 74 84 66" stroke="#000" stroke-width="7" fill="none" stroke-linecap="round"/>
+      <ellipse cx="50" cy="88" rx="28" ry="30" fill="#000"/>
+      <circle cx="50" cy="44" r="20" fill="#000"/>
+      <polygon points="32,36 33,14 46,28" fill="#000"/>
+      <polygon points="54,28 67,14 68,36" fill="#000"/>
+      <ellipse cx="43" cy="43" rx="3.5" ry="4.5" fill="#ffff66"/>
+      <ellipse cx="57" cy="43" rx="3.5" ry="4.5" fill="#ffff66"/>
+      <ellipse cx="43" cy="43" rx="1" ry="3.5" fill="#000"/>
+      <ellipse cx="57" cy="43" rx="1" ry="3.5" fill="#000"/>
+      <!-- Santa hat, flopping to the right -->
+      <path d="M31 30 C30 14 42 2 58 2 C72 2 82 10 86 24 C80 20 74 18 70 22 L69 30 Z" fill="#e0193f"/>
+      <rect x="27" y="25" width="46" height="10" rx="5" fill="#fff"/>
+      <circle cx="86" cy="26" r="6" fill="#fff"/>
+    </g>
+    <g id="snowflake" filter="url(#ice-glow)">
+      <g stroke="#e8f4ff" stroke-width="3.5" stroke-linecap="round" fill="none">
+        <g id="flake-arm">
+          <path d="M50 42 V18 M50 26 L43 19 M50 26 L57 19 M50 33 L45 28 M50 33 L55 28"/>
+        </g>
+        <use href="#flake-arm" transform="rotate(60 50 42)"/>
+        <use href="#flake-arm" transform="rotate(120 50 42)"/>
+        <use href="#flake-arm" transform="rotate(180 50 42)"/>
+        <use href="#flake-arm" transform="rotate(240 50 42)"/>
+        <use href="#flake-arm" transform="rotate(300 50 42)"/>
+      </g>
+      <circle cx="50" cy="42" r="4" fill="#e8f4ff"/>
+    </g>
+    <g id="snowman" filter="url(#snow-glow)">
+      <circle cx="50" cy="66" r="22" fill="#f0f0f8"/>
+      <circle cx="50" cy="32" r="16" fill="#f0f0f8"/>
+      <rect x="36" y="2" width="28" height="16" fill="#000"/>
+      <rect x="30" y="16" width="40" height="4" rx="2" fill="#000"/>
+      <rect x="36" y="13" width="28" height="3" fill="#e0193f"/>
+      <circle cx="44" cy="29" r="2.2" fill="#000"/>
+      <circle cx="56" cy="29" r="2.2" fill="#000"/>
+      <polygon points="50,33 50,38 63,36" fill="#ff7518"/>
+      <path d="M36 46 C44 50 56 50 64 46 L64 51 C56 55 44 55 36 51 Z" fill="#e0193f"/>
+      <rect x="56" y="50" width="7" height="14" rx="2" fill="#e0193f"/>
+      <circle cx="50" cy="62" r="2.2" fill="#000"/>
+      <circle cx="50" cy="72" r="2.2" fill="#000"/>
+    </g>
+    <g id="bauble" filter="url(#cat-glow)">
+      <rect x="44" y="37" width="12" height="8" rx="1.5" fill="#ffcc33"/>
+      <circle cx="50" cy="66" r="22" fill="#cc1133"/>
+      <path d="M29 60 Q50 68 71 60 M29 72 Q50 80 71 72" stroke="#ffcc33" stroke-width="3" fill="none"/>
+      <ellipse cx="41" cy="55" rx="5" ry="7" fill="#fff" opacity="0.45" transform="rotate(30 41 55)"/>
+    </g>
+  </defs>
+
+  <use href="#cat" transform="translate(41 47) rotate(18) scale(-0.36 0.36) translate(-55 -65)"/>
+  <use href="#cat" transform="translate(41 447) rotate(18) scale(-0.36 0.36) translate(-55 -65)"/>
+  <use href="#cat" transform="translate(461 47) rotate(18) scale(-0.36 0.36) translate(-55 -65)"/>
+  <use href="#cat" transform="translate(461 447) rotate(18) scale(-0.36 0.36) translate(-55 -65)"/>
+  <use href="#gift" transform="translate(100 34) rotate(20) scale(-0.35 0.35) translate(-50 -55)"/>
+  <use href="#gift" transform="translate(100 434) rotate(20) scale(-0.35 0.35) translate(-50 -55)"/>
+  <use href="#cat" transform="translate(174 38) rotate(-18) scale(0.36 0.36) translate(-55 -65)"/>
+  <use href="#cat" transform="translate(174 438) rotate(-18) scale(0.36 0.36) translate(-55 -65)"/>
+  <use href="#gift" transform="translate(246 29) rotate(12) scale(0.32 0.32) translate(-50 -55)"/>
+  <use href="#gift" transform="translate(246 429) rotate(12) scale(0.32 0.32) translate(-50 -55)"/>
+  <use href="#snowman" transform="translate(326 35) rotate(-10) scale(-0.27 0.27) translate(-50 -50)"/>
+  <use href="#snowman" transform="translate(326 435) rotate(-10) scale(-0.27 0.27) translate(-50 -50)"/>
+  <use href="#snowflake" transform="translate(377 45) rotate(-2) scale(0.38 0.38) translate(-50 -42)"/>
+  <use href="#snowflake" transform="translate(377 445) rotate(-2) scale(0.38 0.38) translate(-50 -42)"/>
+  <use href="#snowflake" transform="translate(-43 45) rotate(-2) scale(0.38 0.38) translate(-50 -42)"/>
+  <use href="#snowflake" transform="translate(-43 445) rotate(-2) scale(0.38 0.38) translate(-50 -42)"/>
+  <use href="#snowman" transform="translate(25 110) rotate(-4) scale(-0.32 0.32) translate(-50 -50)"/>
+  <use href="#snowman" transform="translate(445 110) rotate(-4) scale(-0.32 0.32) translate(-50 -50)"/>
+  <use href="#bauble" transform="translate(98 121) scale(0.36 0.36) translate(-50 -55)"/>
+  <use href="#gift" transform="translate(170 109) rotate(-17) scale(-0.34 0.34) translate(-50 -55)"/>
+  <use href="#cat" transform="translate(233 107) rotate(-18) scale(-0.37 0.37) translate(-55 -65)"/>
+  <use href="#snowflake" transform="translate(305 120) rotate(15) scale(-0.35 0.35) translate(-50 -42)"/>
+  <use href="#cat" transform="translate(398 110) rotate(0) scale(0.35 0.35) translate(-55 -65)"/>
+  <use href="#cat" transform="translate(-22 110) rotate(0) scale(0.35 0.35) translate(-55 -65)"/>
+  <use href="#gift" transform="translate(31 196) rotate(-13) scale(-0.35 0.35) translate(-50 -55)"/>
+  <use href="#gift" transform="translate(451 196) rotate(-13) scale(-0.35 0.35) translate(-50 -55)"/>
+  <use href="#snowman" transform="translate(111 187) rotate(-10) scale(0.35 0.35) translate(-50 -50)"/>
+  <use href="#snowflake" transform="translate(179 214) rotate(11) scale(0.37 0.37) translate(-50 -42)"/>
+  <use href="#bauble" transform="translate(253 214) scale(0.34 0.34) translate(-50 -55)"/>
+  <use href="#cat" transform="translate(302 212) rotate(-17) scale(0.38 0.38) translate(-55 -65)"/>
+  <use href="#snowflake" transform="translate(391 202) rotate(-5) scale(-0.41 0.41) translate(-50 -42)"/>
+  <use href="#snowflake" transform="translate(-29 202) rotate(-5) scale(-0.41 0.41) translate(-50 -42)"/>
+  <use href="#cat" transform="translate(36 270) rotate(16) scale(0.37 0.37) translate(-55 -65)"/>
+  <use href="#cat" transform="translate(456 270) rotate(16) scale(0.37 0.37) translate(-55 -65)"/>
+  <use href="#snowflake" transform="translate(95 288) rotate(14) scale(0.39 0.39) translate(-50 -42)"/>
+  <use href="#snowman" transform="translate(164 290) rotate(-4) scale(0.31 0.31) translate(-50 -50)"/>
+  <use href="#gift" transform="translate(241 287) rotate(15) scale(-0.33 0.33) translate(-50 -55)"/>
+  <use href="#snowflake" transform="translate(313 269) rotate(4) scale(-0.41 0.41) translate(-50 -42)"/>
+  <use href="#bauble" transform="translate(372 270) rotate(12) scale(-0.34 0.34) translate(-50 -64)"/>
+  <use href="#bauble" transform="translate(-48 270) rotate(12) scale(-0.34 0.34) translate(-50 -64)"/>
+  <use href="#gift" transform="translate(46 352) rotate(2) scale(0.35 0.35) translate(-50 -55)"/>
+  <use href="#gift" transform="translate(46 -48) rotate(2) scale(0.35 0.35) translate(-50 -55)"/>
+  <use href="#gift" transform="translate(466 352) rotate(2) scale(0.35 0.35) translate(-50 -55)"/>
+  <use href="#gift" transform="translate(466 -48) rotate(2) scale(0.35 0.35) translate(-50 -55)"/>
+  <use href="#snowman" transform="translate(114 356) rotate(-19) scale(-0.34 0.34) translate(-50 -50)"/>
+  <use href="#snowman" transform="translate(114 -44) rotate(-19) scale(-0.34 0.34) translate(-50 -50)"/>
+  <use href="#bauble" transform="translate(170 358) rotate(6) scale(0.34 0.34) translate(-50 -64)"/>
+  <use href="#bauble" transform="translate(170 -42) rotate(6) scale(0.34 0.34) translate(-50 -64)"/>
+  <use href="#snowflake" transform="translate(254 357) rotate(-7) scale(-0.45 0.45) translate(-50 -42)"/>
+  <use href="#snowflake" transform="translate(254 -43) rotate(-7) scale(-0.45 0.45) translate(-50 -42)"/>
+  <use href="#cat" transform="translate(324 366) rotate(7) scale(0.37 0.37) translate(-55 -65)"/>
+  <use href="#cat" transform="translate(324 -34) rotate(7) scale(0.37 0.37) translate(-55 -65)"/>
+  <use href="#snowman" transform="translate(392 354) rotate(14) scale(0.28 0.28) translate(-50 -50)"/>
+  <use href="#snowman" transform="translate(392 -46) rotate(14) scale(0.28 0.28) translate(-50 -50)"/>
+  <use href="#snowman" transform="translate(-28 354) rotate(14) scale(0.28 0.28) translate(-50 -50)"/>
+  <use href="#snowman" transform="translate(-28 -46) rotate(14) scale(0.28 0.28) translate(-50 -50)"/>
+</svg>

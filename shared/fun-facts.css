@@ -1,4 +1,4 @@
-/* Speech bubble for the top-left cat of the Halloween background (fun-facts.js fills it).
+/* Speech bubble for the top-left cat of the seasonal background (fun-facts.js fills it).
    It is placed in the background tile's own units (the tile is 420 wide and drawn 60vw wide),
    so it stays in the gap between the first cat, pumpkin, skull and second cat at any width. */
 .fun-fact {
@@ -31,6 +31,6 @@
 .fun-fact::before { background: #ff00aa; clip-path: polygon(12px 0, 36px 18px, 22px 18px); }
 .fun-fact::after  { background: #10104a; clip-path: polygon(18.4px 7px, 34px 18px, 24.9px 18px); }
 
-/* Only beside the page on wide screens (elsewhere the page covers this corner), and only while spooky */
+/* Only beside the page on wide screens (elsewhere the page covers this corner), and only with a theme on */
 @media (max-width: 1099px) { .fun-fact { display: none; } }
-.no-spooky .fun-fact { display: none; }
+.theme-off .fun-fact { display: none; }
